@@ -1,0 +1,25 @@
+<div class="lap-datatable-container">
+    <div class="lap-dt-length-wrap">
+        Show
+        <select class="lap-dt-length-select" id="lap-dt-length-{{tab}}" aria-label="Entries per page">
+            <option value="10">10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+        </select>
+        entries
+    </div>
+    <div class="lap-dt-scroll">
+        <table class="lap-datatable display nowrap" id="lap-dt-{{tab}}"
+               aria-label="Report data table" role="grid" style="width:100%">
+            <thead>
+                <tr>
+                    {{# columns }}
+                    <th scope="col">{{.}}</th>
+                    {{/ columns }}
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>

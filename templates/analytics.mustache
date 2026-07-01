@@ -1,0 +1,52 @@
+<div id="lap-analytics-app" class="lap-analytics" role="main">
+
+    {{> local_lap_analytics/filters }}
+
+    <div class="lap-tab-bar-wrap">
+        <div class="lap-tab-bar" role="tablist" aria-label="Report sections">
+            {{# tabs }}
+            <button class="lap-tab-btn {{# active }}is-active{{/ active }}"
+                    role="tab"
+                    id="lap-tab-btn-{{key}}"
+                    aria-controls="lap-panel-{{key}}"
+                    aria-selected="{{# active }}true{{/ active }}{{^ active }}false{{/ active }}"
+                    data-tab="{{key}}">
+                {{label}}
+            </button>
+            {{/ tabs }}
+        </div>
+    </div>
+
+    <div class="lap-panels">
+        {{# tabs }}
+        <div class="lap-panel {{^ active }}lap-panel--hidden{{/ active }}"
+             id="lap-panel-{{key}}"
+             role="tabpanel"
+             aria-labelledby="lap-tab-btn-{{key}}"
+             data-tab="{{key}}"
+             data-loaded="false">
+
+            <div class="lap-kpi-region"    id="lap-kpi-{{key}}"    data-state="idle"></div>
+            <div class="lap-charts-region" id="lap-charts-{{key}}" data-state="idle"></div>
+
+            <div class="lap-table-region" id="lap-table-{{key}}">
+                <div class="lap-table-region__header">
+                    <h2 class="lap-table-region__title">Detailed Report</h2>
+                    <div class="lap-table-region__toolbar">
+                        <div class="lap-dt-search">
+                            <svg class="lap-dt-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                            <input class="lap-dt-search__input" type="search"
+                                   id="lap-dt-search-{{key}}"
+                                   placeholder="Search..."
+                                   aria-label="Search report table">
+                        </div>
+                        {{> local_lap_analytics/export }}
+                    </div>
+                </div>
+                <div class="lap-datatable-wrapper" id="lap-dt-wrapper-{{key}}" data-state="idle"></div>
+            </div>
+        </div>
+        {{/ tabs }}
+    </div>
+
+</div>

@@ -61,7 +61,11 @@ $string['state_error']    = 'An error occurred while loading data. Please try ag
 $string['state_retry']    = 'Retry';
 
 $string['table_search']   = 'Search';
+$string['table_search_aria'] = 'Search report table';
 $string['table_no_data']  = 'No records found.';
+$string['table_detailed_report'] = 'Detailed Report';
+$string['dt_show']        = 'Show';
+$string['dt_entries']     = 'entries';
 
 $string['settings_datasource']          = 'Data Source';
 $string['settings_datasource_desc']     = 'Select Mock for sample data or Live to query the real analytics API.';

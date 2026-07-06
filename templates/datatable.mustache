@@ -1,13 +1,13 @@
 <div class="lap-datatable-container">
     <div class="lap-dt-length-wrap">
-        Show
+        {{#str}} dt_show, local_lap_analytics {{/str}}
         <select class="lap-dt-length-select" id="lap-dt-length-{{tab}}" aria-label="Entries per page">
             <option value="10">10</option>
             <option value="25">25</option>
             <option value="50">50</option>
             <option value="100">100</option>
         </select>
-        entries
+        {{#str}} dt_entries, local_lap_analytics {{/str}}
     </div>
     <div class="lap-dt-scroll">
         <table class="lap-datatable display nowrap" id="lap-dt-{{tab}}"

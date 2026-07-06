@@ -31,14 +31,14 @@
 
             <div class="lap-table-region" id="lap-table-{{key}}">
                 <div class="lap-table-region__header">
-                    <h2 class="lap-table-region__title">Detailed Report</h2>
+                    <h2 class="lap-table-region__title">{{#str}} table_detailed_report, local_lap_analytics {{/str}}</h2>
                     <div class="lap-table-region__toolbar">
                         <div class="lap-dt-search">
                             <svg class="lap-dt-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
                             <input class="lap-dt-search__input" type="search"
                                    id="lap-dt-search-{{key}}"
-                                   placeholder="Search..."
-                                   aria-label="Search report table">
+                                   placeholder="{{#str}} filter_search_placeholder, local_lap_analytics {{/str}}"
+                                   aria-label="{{#str}} table_search_aria, local_lap_analytics {{/str}}">
                         </div>
                         {{> local_lap_analytics/export }}
                     </div>

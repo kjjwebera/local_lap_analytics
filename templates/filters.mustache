@@ -17,18 +17,18 @@
             <div class="lap-autocomplete-wrapper" id="lap-ac-course">
                 <input class="lap-filter-input lap-autocomplete-input" type="text"
                        id="lap-filter-course" name="course"
-                       placeholder="Search and select course"
+                       placeholder="{{#str}} filter_search_placeholder, local_lap_analytics {{/str}}"
                        autocomplete="off" data-filter="courses">
                 <svg class="lap-input-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-                <div class="lap-autocomplete-dropdown" role="listbox" aria-label="Course options"></div>
+                <div class="lap-autocomplete-dropdown" role="listbox" aria-label="{{#str}} filter_course, local_lap_analytics {{/str}}"></div>
             </div>
         </div>
 
         <div class="lap-filter-group">
             <label class="lap-filter-label">{{#str}} filter_module, local_lap_analytics {{/str}}</label>
-            <div class="lap-multiselect" id="lap-ms-module" data-filter="modules" data-placeholder="Select modules">
+            <div class="lap-multiselect" id="lap-ms-module" data-filter="modules" data-placeholder="{{#str}} filter_select_placeholder, local_lap_analytics {{/str}}">
                 <div class="lap-multiselect__trigger" tabindex="0" role="button" aria-haspopup="listbox">
-                    <span class="lap-multiselect__placeholder">Select modules</span>
+                    <span class="lap-multiselect__placeholder">{{#str}} filter_select_placeholder, local_lap_analytics {{/str}}</span>
                     <svg class="lap-multiselect__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </div>
                 <div class="lap-multiselect__panel" role="listbox" aria-multiselectable="true"></div>
@@ -38,9 +38,9 @@
         {{!-- Row 2: Batch | Centre | Student --}}
         <div class="lap-filter-group">
             <label class="lap-filter-label">{{#str}} filter_batch, local_lap_analytics {{/str}}</label>
-            <div class="lap-multiselect" id="lap-ms-batch" data-filter="batches" data-placeholder="Select batches">
+            <div class="lap-multiselect" id="lap-ms-batch" data-filter="batches" data-placeholder="{{#str}} filter_select_placeholder, local_lap_analytics {{/str}}">
                 <div class="lap-multiselect__trigger" tabindex="0" role="button" aria-haspopup="listbox">
-                    <span class="lap-multiselect__placeholder">Select batches</span>
+                    <span class="lap-multiselect__placeholder">{{#str}} filter_select_placeholder, local_lap_analytics {{/str}}</span>
                     <svg class="lap-multiselect__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </div>
                 <div class="lap-multiselect__panel" role="listbox" aria-multiselectable="true"></div>
@@ -49,9 +49,9 @@
 
         <div class="lap-filter-group">
             <label class="lap-filter-label">{{#str}} filter_centre, local_lap_analytics {{/str}}</label>
-            <div class="lap-multiselect" id="lap-ms-centre" data-filter="centres" data-placeholder="Select centres">
+            <div class="lap-multiselect" id="lap-ms-centre" data-filter="centres" data-placeholder="{{#str}} filter_select_placeholder, local_lap_analytics {{/str}}">
                 <div class="lap-multiselect__trigger" tabindex="0" role="button" aria-haspopup="listbox">
-                    <span class="lap-multiselect__placeholder">Select centres</span>
+                    <span class="lap-multiselect__placeholder">{{#str}} filter_select_placeholder, local_lap_analytics {{/str}}</span>
                     <svg class="lap-multiselect__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </div>
                 <div class="lap-multiselect__panel" role="listbox" aria-multiselectable="true"></div>
@@ -63,10 +63,10 @@
             <div class="lap-autocomplete-wrapper" id="lap-ac-student">
                 <input class="lap-filter-input lap-autocomplete-input" type="text"
                        id="lap-filter-student" name="student"
-                       placeholder="Search student"
+                       placeholder="{{#str}} filter_search_placeholder, local_lap_analytics {{/str}}"
                        autocomplete="off" data-filter="students">
                 <svg class="lap-input-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-                <div class="lap-autocomplete-dropdown" role="listbox" aria-label="Student options"></div>
+                <div class="lap-autocomplete-dropdown" role="listbox" aria-label="{{#str}} filter_student, local_lap_analytics {{/str}}"></div>
             </div>
         </div>
     </div>

@@ -27,8 +27,8 @@ class external extends \external_api {
     public static function get_filter_options_returns(): \external_single_structure {
         $opt_list = new \external_multiple_structure(
             new \external_single_structure([
-                'value' => new \external_value(PARAM_RAW,  'Option value'),
-                'label' => new \external_value(PARAM_TEXT, 'Display label'),
+                'value' => new \external_value(PARAM_RAW, 'Option value'),
+                'label' => new \external_value(PARAM_RAW, 'Display label'),
             ])
         );
         return new \external_single_structure([

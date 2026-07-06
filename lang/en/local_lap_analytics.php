@@ -1,8 +1,8 @@
 <?php
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname']      = 'lap_analytics';
-$string['pluginname_desc'] = 'Reusable analytics and reporting framework.';
+$string['pluginname']      = 'Anu AI Analytics';
+$string['pluginname_desc'] = 'Reusable analytics and reporting framework for ANU AI platform.';
 
 $string['tab_overview']           = 'Overview';
 $string['tab_student_engagement'] = 'Student Engagement';
@@ -21,8 +21,8 @@ $string['filter_course']          = 'Course';
 $string['filter_module']          = 'Module';
 $string['filter_topic']           = 'Topic';
 $string['filter_student']         = 'Student';
-$string['filter_batch']           = 'Batch';
-$string['filter_centre']          = 'Centre';
+$string['filter_batch']           = 'Batch Code';
+$string['filter_centre']          = 'Centre Code';
 $string['filter_region']          = 'Region';
 $string['filter_apply']           = 'Apply Filters';
 $string['filter_reset']           = 'Reset';
@@ -41,6 +41,13 @@ $string['kpi_avg_session_duration'] = 'Avg. Session Duration';
 $string['kpi_avg_conv_per_session'] = 'Avg. Conv / Session';
 $string['kpi_weekly_conversations'] = 'Weekly Conversations';
 $string['kpi_weekly_sessions']      = 'Weekly Sessions';
+
+// Conversation Analysis (live) KPI strings.
+$string['kpi_conv_total_sitewide']    = 'Total Conversations (Site-wide)';
+$string['kpi_conv_total_module']      = 'Total Module Conversations';
+$string['kpi_conv_avg_weekly_site']   = 'Avg Weekly Conversations (Site-wide)';
+$string['kpi_conv_avg_weekly_module'] = 'Avg Weekly Conversations (Module-wise)';
+
 
 $string['export_excel']   = 'Excel';
 $string['export_csv']     = 'CSV';

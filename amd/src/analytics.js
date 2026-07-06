@@ -69,6 +69,11 @@ define([
             window.LapStrings = config.strings;
         }
 
+        // Store wsprefix in window.LapConfig so utils.js callAjax() routes
+        // to the correct plugin's WS functions (e.g. report_anuai_analytics_*).
+        window.LapConfig = window.LapConfig || {};
+        window.LapConfig.wsprefix = config.wsprefix || 'local_lap_analytics';
+
         loadLibraries(config.chartjsurl, config.dtjsurl).then(function() {
             _bootstrap();
         });
@@ -99,6 +104,7 @@ define([
             activeTab = firstTab.getAttribute('data-tab');
         }
 
+        Export.setActiveTab(activeTab);
         loadTabData(activeTab, false);
     }
 
@@ -161,7 +167,7 @@ define([
         }
         Utils.setState(container, Utils.STATES.LOADING);
 
-        Utils.callAjax('local_lap_analytics_get_kpi_data', {
+        Utils.callAjax('get_kpi_data', {
             tab:     tabKey,
             filters: filtersJson
         }).then(function(cards) {
@@ -174,12 +180,17 @@ define([
                 c.is_up      = (c.trend === 'up');
                 c.is_down    = (c.trend === 'down');
                 // Icon selector booleans — matched by card id
+                // Existing mock tab cards:
                 c.isconv     = (c.id === 'total_conversations');
                 c.issess     = (c.id === 'total_sessions');
                 c.isdur      = (c.id === 'avg_session_duration');
                 c.isconv_per = (c.id === 'avg_conv_per_session');
                 c.iswconv    = (c.id === 'weekly_conversations');
                 c.iswsess    = (c.id === 'weekly_sessions');
+                // Conversation Analysis (live) tab cards:
+                if (c.id === 'total_module_conversations') { c.isconv = true; }
+                if (c.id === 'avg_weekly_sitewide')        { c.iswconv = true; }
+                if (c.id === 'avg_weekly_module')          { c.iswsess = true; }
                 return c;
             });
 
@@ -209,7 +220,7 @@ define([
         }
         Utils.setState(container, Utils.STATES.LOADING);
 
-        Utils.callAjax('local_lap_analytics_get_chart_data', {
+        Utils.callAjax('get_chart_data', {
             tab:     tabKey,
             filters: filtersJson
         }).then(function(chartDataList) {

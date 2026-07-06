@@ -10,6 +10,16 @@ class helper {
     }
 
     public function get_tab_config(): array {
+        $live = ($this->get_datasource() === 'live');
+
+        // In live mode only the Conversations tab has a real provider.
+        // All other tabs are mock-only placeholders — hide them in live mode.
+        if ($live) {
+            return [
+                ['key' => 'conversations', 'label' => get_string('tab_conversations', 'local_lap_analytics'), 'active' => true],
+            ];
+        }
+
         return [
             ['key' => 'overview',           'label' => get_string('tab_overview',           'local_lap_analytics'), 'active' => true],
             ['key' => 'student_engagement', 'label' => get_string('tab_student_engagement', 'local_lap_analytics'), 'active' => false],
@@ -222,10 +232,20 @@ class helper {
     }
 
     private function filter_options_live(string $tab, array $params): array {
+        // The framework no longer provides live filter options.
+        // Live data is served by report_anuai_analytics or other report plugins.
         return $this->filter_options_mock($tab);
     }
 
+    /**
+     * filter_options_conversations() and live_profile_field_options() have been
+     * moved to report_anuai_analytics\helper. The framework no longer embeds
+     * report-specific live data fetching.
+     */
+
     private function kpi_data_live(string $tab, array $filters): array {
+        // The framework no longer has embedded live providers.
+        // Live data is served by report_anuai_analytics or other report plugins.
         return $this->kpi_data_mock($tab);
     }
 

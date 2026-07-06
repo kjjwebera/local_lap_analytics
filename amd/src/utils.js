@@ -1,5 +1,9 @@
 define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
 
+    // LapConfig is populated by analytics.js init() and stores the wsprefix
+    // that routes callAjax() to the correct plugin's WS functions.
+    window.LapConfig = window.LapConfig || {};
+
     var STATES = {LOADING: 'loading', SUCCESS: 'success', EMPTY: 'empty', ERROR: 'error', IDLE: 'idle'};
 
     function setState(container, state, content) {
@@ -50,7 +54,13 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
         }
     }
 
-    function callAjax(methodname, args) {
+    function callAjax(methodsuffix, args) {
+        // Use wsprefix if set by the hosting plugin (e.g. 'report_anuai_analytics'),
+        // otherwise fall back to the framework prefix 'local_lap_analytics'.
+        var prefix = (window.LapConfig && window.LapConfig.wsprefix)
+            ? window.LapConfig.wsprefix
+            : 'local_lap_analytics';
+        var methodname = prefix + '_' + methodsuffix;
         return Ajax.call([{methodname: methodname, args: args}])[0];
     }
 
@@ -130,49 +140,6 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
         });
     }
 
-    function setQuickDate(preset) {
-        var now   = new Date();
-        var from  = new Date();
-        var to    = new Date();
-
-        switch (preset) {
-            case 'today':
-                break;
-            case 'yesterday':
-                from.setDate(now.getDate() - 1);
-                to.setDate(now.getDate() - 1);
-                break;
-            case 'last7':
-                from.setDate(now.getDate() - 6);
-                break;
-            case 'last30':
-                from.setDate(now.getDate() - 29);
-                break;
-            case 'thismonth':
-                from = new Date(now.getFullYear(), now.getMonth(), 1);
-                break;
-            case 'lastmonth':
-                from = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-                to   = new Date(now.getFullYear(), now.getMonth(), 0);
-                break;
-        }
-
-        var fmt = function(d) {
-            return d.getFullYear() + '-'
-                + String(d.getMonth() + 1).padStart(2, '0') + '-'
-                + String(d.getDate()).padStart(2, '0');
-        };
-
-        var elFrom = document.getElementById('lap-filter-from');
-        var elTo   = document.getElementById('lap-filter-to');
-        if (elFrom) {
-            elFrom.value = fmt(from);
-        }
-        if (elTo) {
-            elTo.value = fmt(to);
-        }
-    }
-
     return {
         STATES:         STATES,
         setState:       setState,
@@ -180,6 +147,5 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
         debounce:       debounce,
         getFilterValues: getFilterValues,
         resetFilters:   resetFilters,
-        setQuickDate:   setQuickDate,
     };
 });

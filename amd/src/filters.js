@@ -8,16 +8,6 @@ define(['local_lap_analytics/utils', 'core/notification'], function(Utils, Notif
         config  = cfg || {};
         onApply = applyCallback;
 
-        document.querySelectorAll('.lap-quick-date').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                document.querySelectorAll('.lap-quick-date').forEach(function(b) {
-                    b.classList.remove('is-active');
-                });
-                btn.classList.add('is-active');
-                Utils.setQuickDate(btn.getAttribute('data-preset'));
-            });
-        });
-
         document.querySelectorAll('.lap-autocomplete-input').forEach(function(input) {
             var filterKey = input.getAttribute('data-filter');
             var dropdown  = input.closest('.lap-autocomplete-wrapper')
@@ -91,9 +81,6 @@ define(['local_lap_analytics/utils', 'core/notification'], function(Utils, Notif
         if (resetBtn) {
             resetBtn.addEventListener('click', function() {
                 Utils.resetFilters();
-                document.querySelectorAll('.lap-quick-date').forEach(function(b) {
-                    b.classList.remove('is-active');
-                });
                 if (typeof onApply === 'function') {
                     onApply();
                 }
@@ -108,7 +95,11 @@ define(['local_lap_analytics/utils', 'core/notification'], function(Utils, Notif
             return;
         }
 
-        Utils.callAjax('local_lap_analytics_get_filter_options', {tab: 'overview'})
+        var activeTab = document.querySelector('.lap-tab-btn.is-active') 
+            ? document.querySelector('.lap-tab-btn.is-active').getAttribute('data-tab') 
+            : 'overview';
+
+        Utils.callAjax('get_filter_options', {tab: activeTab})
             .then(function(options) {
                 filterCache[cacheKey] = options;
                 var list = options[filterKey] || [];
@@ -149,7 +140,11 @@ define(['local_lap_analytics/utils', 'core/notification'], function(Utils, Notif
     }
 
     function populateMultiselect(filterKey, ms, panel) {
-        Utils.callAjax('local_lap_analytics_get_filter_options', {tab: 'overview'})
+        var activeTab = document.querySelector('.lap-tab-btn.is-active') 
+            ? document.querySelector('.lap-tab-btn.is-active').getAttribute('data-tab') 
+            : 'overview';
+
+        Utils.callAjax('get_filter_options', {tab: activeTab})
             .then(function(options) {
                 var items = options[filterKey] || [];
                 panel.innerHTML = '';

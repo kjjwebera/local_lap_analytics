@@ -15,7 +15,7 @@ define(['local_lap_analytics/utils', 'core/templates', 'core/notification'], fun
 
         Utils.setState(wrapper, Utils.STATES.LOADING);
 
-        Utils.callAjax('local_lap_analytics_get_report_data', {
+        Utils.callAjax('get_report_data', {
             tab:     tabKey,
             filters: filtersJson,
             page:    0,
@@ -95,7 +95,7 @@ define(['local_lap_analytics/utils', 'core/templates', 'core/notification'], fun
                 var sortDir = dtData.order && dtData.order.length > 0 ? dtData.order[0].dir    : 'asc';
                 var colKey  = (columns && columns[sortCol]) ? columns[sortCol].toLowerCase().replace(/\s+/g, '_') : '';
 
-                Utils.callAjax('local_lap_analytics_get_report_data', {
+                Utils.callAjax('get_report_data', {
                     tab:       tabKey,
                     filters:   currentFilters[tabKey] || '{}',
                     page:      page,

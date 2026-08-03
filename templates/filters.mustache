@@ -13,27 +13,18 @@
         </div>
 
         <div class="lap-filter-group">
-            <label class="lap-filter-label" for="lap-filter-course">{{#str}} filter_course, local_lap_analytics {{/str}}</label>
+            <label class="lap-filter-label" for="lap-filter-course">{{#str}} filter_module, local_lap_analytics {{/str}}</label>
             <div class="lap-autocomplete-wrapper" id="lap-ac-course">
                 <input class="lap-filter-input lap-autocomplete-input" type="text"
                        id="lap-filter-course" name="course"
                        placeholder="{{#str}} filter_search_placeholder, local_lap_analytics {{/str}}"
                        autocomplete="off" data-filter="courses">
                 <svg class="lap-input-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-                <div class="lap-autocomplete-dropdown" role="listbox" aria-label="{{#str}} filter_course, local_lap_analytics {{/str}}"></div>
+                <div class="lap-autocomplete-dropdown" role="listbox" aria-label="{{#str}} filter_module, local_lap_analytics {{/str}}"></div>
             </div>
         </div>
 
-        <div class="lap-filter-group">
-            <label class="lap-filter-label">{{#str}} filter_module, local_lap_analytics {{/str}}</label>
-            <div class="lap-multiselect" id="lap-ms-module" data-filter="modules" data-placeholder="{{#str}} filter_select_placeholder, local_lap_analytics {{/str}}">
-                <div class="lap-multiselect__trigger" tabindex="0" role="button" aria-haspopup="listbox">
-                    <span class="lap-multiselect__placeholder">{{#str}} filter_select_placeholder, local_lap_analytics {{/str}}</span>
-                    <svg class="lap-multiselect__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-                </div>
-                <div class="lap-multiselect__panel" role="listbox" aria-multiselectable="true"></div>
-            </div>
-        </div>
+        <!-- Module multiselect filter removed — module filtering is handled by the Module autocomplete above (data-filter="courses"). -->
 
         {{!-- Row 2: Batch | Centre | Student --}}
         <div class="lap-filter-group">

@@ -1,16 +1,9 @@
 <?php
 defined('MOODLE_INTERNAL') || die();
 
+// local_lap_analytics is a shared UI framework plugin (templates, JS, CSS).
+// It has no standalone user-facing page — the navigation hook is intentionally empty
+// so it does NOT appear in the sidebar, but the function must exist for Moodle core.
 function local_lap_analytics_extend_navigation(global_navigation $nav) {
-    if (has_capability('local/lap_analytics:view', context_system::instance())) {
-        $node = $nav->add(
-            get_string('pluginname', 'local_lap_analytics'),
-            new moodle_url('/local/lap_analytics/index.php'),
-            navigation_node::TYPE_CUSTOM,
-            null,
-            'local_lap_analytics',
-            new pix_icon('icon', '', 'local_lap_analytics')
-        );
-        $node->showinflatnavigation = true;
-    }
+    // Deliberately empty — suppresses sidebar entry.
 }

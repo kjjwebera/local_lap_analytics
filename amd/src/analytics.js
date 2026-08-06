@@ -8,9 +8,10 @@ define([
     'core/notification'
 ], function(Utils, Filters, Charts, DataTable, Export, Templates, Notification) {
 
-    var config         = {};
-    var activeTab      = 'overview';
-    var chartInstances = {};
+    var config          = {};
+    var activeTab       = 'overview';
+    var chartInstances  = {};
+    var hasAppliedFilters = false; // guards against tab-switch auto-load before user applies filters
 
     // ---------------------------------------------------------------------------
     // Dynamic library loader — loads Chart.js and DataTables via a <script> tag
@@ -81,6 +82,12 @@ define([
 
     function _bootstrap() {
         Filters.init(config, function() {
+            // Reveal the report body the first time the user applies filters.
+            hasAppliedFilters = true;
+            var tabBar = document.querySelector('.lap-tab-bar-wrap');
+            var panels = document.querySelector('.lap-panels');
+            if (tabBar) { tabBar.style.display = ''; }
+            if (panels) { panels.style.display  = ''; }
             loadTabData(activeTab, true);
         });
 
@@ -105,7 +112,12 @@ define([
         }
 
         Export.setActiveTab(activeTab);
-        loadTabData(activeTab, false);
+        // Data loads only when the user clicks "Apply Filters" — no auto-load on page open.
+        // Hide the tab bar and panel content until filters are applied.
+        var tabBar = document.querySelector('.lap-tab-bar-wrap');
+        var panels = document.querySelector('.lap-panels');
+        if (tabBar) { tabBar.style.display = 'none'; }
+        if (panels) { panels.style.display  = 'none'; }
     }
 
     // ---------------------------------------------------------------------------
@@ -130,7 +142,8 @@ define([
         activeTab = tabKey;
 
         var panel = document.querySelector('.lap-panel[data-tab="' + tabKey + '"]');
-        if (panel && panel.getAttribute('data-loaded') === 'false') {
+        // Only auto-load on tab switch if the user has already applied filters at least once.
+        if (hasAppliedFilters && panel && panel.getAttribute('data-loaded') === 'false') {
             loadTabData(tabKey, false);
         }
 

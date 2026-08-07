@@ -88,6 +88,11 @@ define([
             var panels = document.querySelector('.lap-panels');
             if (tabBar) { tabBar.style.display = ''; }
             if (panels) { panels.style.display  = ''; }
+
+            document.querySelectorAll('.lap-panel').forEach(function(p) {
+                p.setAttribute('data-loaded', 'false');
+            });
+
             loadTabData(activeTab, true);
         });
 
@@ -118,6 +123,13 @@ define([
         var panels = document.querySelector('.lap-panels');
         if (tabBar) { tabBar.style.display = 'none'; }
         if (panels) { panels.style.display  = 'none'; }
+
+        // Bug fix: prevent future end dates — the browser date-picker cannot go beyond today.
+        var today = new Date().toISOString().split('T')[0];
+        var endDateInput = document.getElementById('lap-filter-to');
+        if (endDateInput) {
+            endDateInput.setAttribute('max', today);
+        }
     }
 
     // ---------------------------------------------------------------------------

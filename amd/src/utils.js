@@ -1,10 +1,10 @@
-define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
+define(['core/ajax', 'core/notification'], function (Ajax, Notification) {
 
     // LapConfig is populated by analytics.js init() and stores the wsprefix
     // that routes callAjax() to the correct plugin's WS functions.
     window.LapConfig = window.LapConfig || {};
 
-    var STATES = {LOADING: 'loading', SUCCESS: 'success', EMPTY: 'empty', ERROR: 'error', IDLE: 'idle'};
+    var STATES = { LOADING: 'loading', SUCCESS: 'success', EMPTY: 'empty', ERROR: 'error', IDLE: 'idle' };
 
     function setState(container, state, content) {
         if (!container) {
@@ -61,16 +61,16 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
             ? window.LapConfig.wsprefix
             : 'local_lap_analytics';
         var methodname = prefix + '_' + methodsuffix;
-        return Ajax.call([{methodname: methodname, args: args}])[0];
+        return Ajax.call([{ methodname: methodname, args: args }])[0];
     }
 
     function debounce(fn, delay) {
         var timer = null;
-        return function() {
-            var ctx  = this;
+        return function () {
+            var ctx = this;
             var args = arguments;
             clearTimeout(timer);
-            timer = setTimeout(function() {
+            timer = setTimeout(function () {
                 fn.apply(ctx, args);
             }, delay);
         };
@@ -79,7 +79,7 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
     function getFilterValues() {
         var values = {};
         var dateFrom = document.getElementById('lap-filter-from');
-        var dateTo   = document.getElementById('lap-filter-to');
+        var dateTo = document.getElementById('lap-filter-to');
         if (dateFrom) {
             values.date_from = dateFrom.value;
         }
@@ -87,21 +87,23 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
             values.date_to = dateTo.value;
         }
 
-        document.querySelectorAll('.lap-autocomplete-input').forEach(function(el) {
+        document.querySelectorAll('.lap-autocomplete-input').forEach(function (el) {
             var filterKey = el.getAttribute('data-filter');
             var hiddenVal = el.getAttribute('data-selected-value');
-            if (filterKey && hiddenVal) {
+            if (filterKey && hiddenVal && el.value.trim() !== '') {
                 values[filterKey] = hiddenVal;
+            } else if (hiddenVal && el.value.trim() === '') {
+                el.removeAttribute('data-selected-value');
             }
         });
 
-        document.querySelectorAll('.lap-multiselect').forEach(function(ms) {
+        document.querySelectorAll('.lap-multiselect').forEach(function (ms) {
             var filterKey = ms.getAttribute('data-filter');
             if (!filterKey) {
                 return;
             }
             var selected = [];
-            ms.querySelectorAll('.lap-ms-option.is-selected').forEach(function(opt) {
+            ms.querySelectorAll('.lap-ms-option.is-selected').forEach(function (opt) {
                 selected.push(opt.getAttribute('data-value'));
             });
             if (selected.length > 0) {
@@ -114,7 +116,7 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
 
     function resetFilters() {
         var dateFrom = document.getElementById('lap-filter-from');
-        var dateTo   = document.getElementById('lap-filter-to');
+        var dateTo = document.getElementById('lap-filter-to');
         if (dateFrom) {
             dateFrom.value = '';
         }
@@ -122,17 +124,17 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
             dateTo.value = '';
         }
 
-        document.querySelectorAll('.lap-autocomplete-input').forEach(function(el) {
+        document.querySelectorAll('.lap-autocomplete-input').forEach(function (el) {
             el.value = '';
             el.removeAttribute('data-selected-value');
         });
 
-        document.querySelectorAll('.lap-ms-option.is-selected').forEach(function(opt) {
+        document.querySelectorAll('.lap-ms-option.is-selected').forEach(function (opt) {
             opt.classList.remove('is-selected');
             opt.setAttribute('aria-selected', 'false');
         });
 
-        document.querySelectorAll('.lap-multiselect__placeholder').forEach(function(ph) {
+        document.querySelectorAll('.lap-multiselect__placeholder').forEach(function (ph) {
             var ms = ph.closest('.lap-multiselect');
             if (ms) {
                 ph.textContent = ms.getAttribute('data-placeholder') || 'Select...';
@@ -141,11 +143,11 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
     }
 
     return {
-        STATES:         STATES,
-        setState:       setState,
-        callAjax:       callAjax,
-        debounce:       debounce,
+        STATES: STATES,
+        setState: setState,
+        callAjax: callAjax,
+        debounce: debounce,
         getFilterValues: getFilterValues,
-        resetFilters:   resetFilters,
+        resetFilters: resetFilters,
     };
 });
